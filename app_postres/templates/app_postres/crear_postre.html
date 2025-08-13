@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>➕ Crear Nuevo Postre</h2>
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="mb-3">
+        <label>Nombre</label>
+        <input type="text" name="nombre" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label>Precio</label>
+        <input type="text" name="precio" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label>Existencia</label>
+        <input type="text" name="existencia" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label>Subir Imagen</label>
+        <input type="file" name="img_postre" class="form-control" accept="image/*" required>
+    </div>
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a href="{% url 'listado_postres' %}" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}

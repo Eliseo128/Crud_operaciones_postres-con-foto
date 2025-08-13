@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>🔍 Detalle del Postre</h2>
+<div class="card p-4">
+    <h4>{{ postre.nombre }}</h4>
+    <p><strong>Precio:</strong> ${{ postre.precio }}</p>
+    <p><strong>Existencia:</strong> {{ postre.existencia }}</p>
+    <p><strong>Fecha de creación:</strong> {{ postre.created_at|date:"d/m/Y H:i" }}</p>
+    {% if postre.img_postre %}
+        <img src="{{ postre.img_postre.url }}" width="200" class="rounded mb-3">
+    {% else %}
+        <p>Sin imagen</p>
+    {% endif %}
+</div>
+<a href="{% url 'listado_postres' %}" class="btn btn-secondary mt-3">Volver</a>
+{% endblock %}

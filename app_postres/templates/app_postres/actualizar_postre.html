@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>✏️ Editar Postre</h2>
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="mb-3">
+        <label>Nombre</label>
+        <input type="text" name="nombre" value="{{ postre.nombre }}" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label>Precio</label>
+        <input type="text" name="precio" value="{{ postre.precio }}" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label>Existencia</label>
+        <input type="text" name="existencia" value="{{ postre.existencia }}" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label>Cambiar Imagen (opcional)</label>
+        <input type="file" name="img_postre" class="form-control" accept="image/*">
+    </div>
+    {% if postre.img_postre %}
+        <p>Imagen actual:</p>
+        <img src="{{ postre.img_postre.url }}" width="150" class="rounded mb-3">
+    {% endif %}
+    <button type="submit" class="btn btn-primary">Actualizar</button>
+    <a href="{% url 'listado_postres' %}" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}
